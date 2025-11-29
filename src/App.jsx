@@ -1,0 +1,39 @@
+import React from 'react'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import SimApplications from './screens/SimApplications'
+import MpesaMenu from './screens/MpesaMenu'
+import SendMoney from './screens/SendMoney'
+import WithdrawCash from './screens/WithdrawCash'
+import BuyAirtime from './screens/BuyAirtime'
+import LipaNaMpesa from './screens/LipaNaMpesa'
+import PayBill from './screens/PayBill'
+import BuyGoods from './screens/BuyGoods'
+import MyAccount from './screens/MyAccount'
+import TransactionComplete from './screens/TransactionComplete'
+import './App.css'
+
+function App() {
+  return (
+    <Router>
+      <div className="phone-container">
+        <div className="phone-screen">
+          <Routes>
+            <Route path="/" element={<SimApplications />} />
+            <Route path="/mpesa" element={<MpesaMenu />} />
+            <Route path="/send-money" element={<SendMoney />} />
+            <Route path="/withdraw-cash" element={<WithdrawCash />} />
+            <Route path="/buy-airtime" element={<BuyAirtime />} />
+            <Route path="/lipa-na-mpesa" element={<LipaNaMpesa />} />
+            <Route path="/paybill" element={<PayBill />} />
+            <Route path="/buy-goods" element={<BuyGoods />} />
+            <Route path="/my-account" element={<MyAccount />} />
+            <Route path="/transaction-complete" element={<TransactionComplete />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
+  )
+}
+
+export default App
+

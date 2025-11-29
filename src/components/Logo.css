@@ -1,0 +1,227 @@
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.logo-background {
+  width: 220px;
+  height: 220px;
+  background: #007AFF;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sim-card {
+  width: 130px;
+  height: 105px;
+  background: #fff;
+  border-radius: 4px;
+  position: relative;
+  transform: rotate(8deg) translateX(15px);
+  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+/* SIM card cut corner - top right diagonal cut */
+.sim-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 20px 0;
+  border-color: transparent #007AFF transparent transparent;
+}
+
+.sim-chip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 38px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  border: 1.5px solid #000;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.chip-pattern {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: 
+    linear-gradient(to right, transparent 25%, #000 25%, #000 27%, transparent 27%),
+    linear-gradient(to right, transparent 50%, #000 50%, #000 52%, transparent 52%),
+    linear-gradient(to right, transparent 75%, #000 75%, #000 77%, transparent 77%),
+    linear-gradient(to bottom, transparent 30%, #000 30%, #000 32%, transparent 32%),
+    linear-gradient(to bottom, transparent 60%, #000 60%, #000 62%, transparent 62%);
+  background-size: 100% 100%;
+}
+
+.chip-line {
+  position: absolute;
+  background: #000;
+}
+
+.chip-line.horizontal {
+  width: 85%;
+  height: 1.5px;
+  left: 7.5%;
+}
+
+.chip-line.horizontal:nth-child(1) {
+  top: 30%;
+}
+
+.chip-line.horizontal:nth-child(2) {
+  top: 70%;
+}
+
+.chip-line.vertical {
+  width: 1.5px;
+  height: 65%;
+  top: 17.5%;
+}
+
+.chip-line.vertical:nth-child(3) {
+  left: 35%;
+}
+
+.chip-line.vertical:nth-child(4) {
+  left: 65%;
+}
+
+.gear-container {
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  z-index: 10;
+}
+
+.gear {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.gear-center {
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  background: #000;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.gear-teeth {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: visible;
+}
+
+.gear-large {
+  width: 70px;
+  height: 70px;
+  background: #AAA;
+  top: 0;
+  left: 0;
+  box-shadow: 
+    inset -2px -2px 4px rgba(0, 0, 0, 0.2),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Large gear teeth - 8 teeth */
+.gear-large .gear-teeth::before,
+.gear-large .gear-teeth::after {
+  content: '';
+  position: absolute;
+  background: #AAA;
+}
+
+.gear-large .gear-teeth::before {
+  width: 8px;
+  height: 16px;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 
+    0 78px 0 #AAA,
+    -27px 27px 0 #AAA,
+    27px 27px 0 #AAA,
+    -27px 50px 0 #AAA,
+    27px 50px 0 #AAA;
+}
+
+.gear-large .gear-teeth::after {
+  width: 16px;
+  height: 8px;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 
+    78px 0 0 #AAA,
+    27px -27px 0 #AAA,
+    27px 27px 0 #AAA,
+    50px -27px 0 #AAA,
+    50px 27px 0 #AAA;
+}
+
+.gear-small {
+  width: 48px;
+  height: 48px;
+  background: #777;
+  top: 40px;
+  left: 30px;
+  box-shadow: 
+    inset -2px -2px 3px rgba(0, 0, 0, 0.2),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.1);
+}
+
+/* Small gear teeth - 6 teeth */
+.gear-small .gear-teeth::before,
+.gear-small .gear-teeth::after {
+  content: '';
+  position: absolute;
+  background: #777;
+}
+
+.gear-small .gear-teeth::before {
+  width: 7px;
+  height: 12px;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 
+    0 54px 0 #777,
+    -23px 23px 0 #777,
+    23px 23px 0 #777;
+}
+
+.gear-small .gear-teeth::after {
+  width: 12px;
+  height: 7px;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 
+    54px 0 0 #777,
+    23px -23px 0 #777,
+    23px 23px 0 #777;
+}
+
