@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { generateMpesaMessage, sendToMessagesApp } from '../utils/messageService'
 import './MpesaMenu.css'
 
 const TransactionComplete = () => {
@@ -14,16 +15,30 @@ const TransactionComplete = () => {
   const transactionId = generateTransactionId()
 
   useEffect(() => {
+    console.log('TransactionComplete loaded with data:', transactionData)
+    if (transactionData) {
+      const messageData = generateMpesaMessage(transactionData, transactionId)
+      console.log('Generated message:', messageData)
+      
+      // Send message automatically after 1 second
+      setTimeout(() => {
+        console.log('Auto-sending to messages app...')
+        sendToMessagesApp(messageData)
+      }, 1000)
+    }
+
     const timer = setTimeout(() => {
       navigate('/mpesa')
     }, 5000)
 
     return () => clearTimeout(timer)
-  }, [navigate])
+  }, [navigate, transactionData, transactionId])
 
   const handleOK = () => {
     navigate('/mpesa')
   }
+
+
 
   const renderTransactionDetails = () => {
     if (!transactionData) return null

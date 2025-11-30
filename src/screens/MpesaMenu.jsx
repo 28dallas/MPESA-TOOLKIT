@@ -8,6 +8,7 @@ const MpesaMenu = () => {
   const menuItems = [
     { name: 'Send Money', path: '/send-money' },
     { name: 'Withdraw Cash', path: '/withdraw-cash' },
+    { name: 'Lookup MPESA Name', path: '/lookup' },
     { name: 'Buy Airtime', path: '/buy-airtime' },
     { name: 'Loans and Savings', path: '/mpesa' },
     { name: 'Lipa na M-PESA', path: '/lipa-na-mpesa' },

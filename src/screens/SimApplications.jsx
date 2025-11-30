@@ -13,39 +13,30 @@ const SimApplications = () => {
     <div className="screen-container">
       {/* Status Bar */}
       <div className="status-bar">
-        <div className="status-left">12:50</div>
-        <div className="status-right">
-          <div className="signal-bars">
-            <div className="bar"></div>
-            <div className="bar"></div>
-            <div className="bar"></div>
-            <div className="bar active"></div>
-          </div>
-          <div className="wifi-icon">📶</div>
-          <div className="battery">63</div>
+        <div className="status-left">
+          <span className="time">9:57</span>
+          <span className="whatsapp-icon">💬</span>
+          <span className="snapchat-icon">👻</span>
+          <span className="instagram-icon">📷</span>
         </div>
       </div>
 
-      {/* Navigation Bar */}
-      <div className="nav-bar">
-        <button className="nav-back">
-          <span>←</span>
-          <span>Back</span>
-        </button>
-        <div className="nav-title">SIM Applications</div>
+      {/* Header */}
+      <div className="header">
+        <span className="back-arrow">←</span>
+        <span className="header-title">Safaricom</span>
+        <span className="checkmark">✓</span>
       </div>
 
-
-
-      {/* Main Content */}
-      <div className="content-area">
-        <div className="section-heading">SAFARICOM</div>
-        <div className="menu-block">
-          <div className="menu-item">Safaricom+</div>
-          <div className="menu-divider"></div>
-          <div className="menu-item menu-item-active" onClick={handleMpesaClick}>
-            M-PESA
-          </div>
+      {/* Menu Items */}
+      <div className="menu-items">
+        <div className="menu-item">
+          <span>Safaricom+</span>
+          <span className="arrow">›</span>
+        </div>
+        <div className="menu-item" onClick={handleMpesaClick}>
+          <span>M-PESA</span>
+          <span className="arrow">›</span>
         </div>
       </div>
     </div>

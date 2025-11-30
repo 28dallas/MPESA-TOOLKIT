@@ -1,0 +1,13 @@
+.name-lookup-screen { padding: 14px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+.lookup-header { font-weight: 700; text-align: center; font-size: 18px; margin: 18px 0; }
+.lookup-form { display:flex; flex-direction:column; gap:10px; margin: 8px 6px; }
+.lookup-label { font-size:12px; color:#666; }
+.lookup-input { padding: 8px; border-radius: 6px; border: 1px solid #ddd; font-size:14px }
+.lookup-actions { display:flex; gap:8px; justify-content: center; margin-top:6px }
+.lookup-button { background: #2e7d32; color: white; padding:8px 12px; border-radius:6px; border: none; cursor:pointer }
+.lookup-secondary { background: transparent; color: #2e7d32; border-radius:6px; border:1px solid #2e7d32; padding:8px 12px; cursor:pointer }
+.lookup-error { color: #b00020; margin: 8px; font-size:13px }
+.lookup-result { margin: 16px; padding: 12px; border-radius:8px; border: 1px dashed #ccc; background: #f7fff7 }
+.lookup-result .label { font-size:12px; color:#666 }
+.lookup-result .value { margin-top:6px; font-weight:700; font-size:16px }
+.not-found { color: #555; font-size:14px }

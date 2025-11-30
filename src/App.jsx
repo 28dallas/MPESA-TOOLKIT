@@ -6,6 +6,7 @@ import SendMoney from './screens/SendMoney'
 import WithdrawCash from './screens/WithdrawCash'
 import BuyAirtime from './screens/BuyAirtime'
 import LipaNaMpesa from './screens/LipaNaMpesa'
+import NameLookup from './screens/NameLookup'
 import PayBill from './screens/PayBill'
 import BuyGoods from './screens/BuyGoods'
 import MyAccount from './screens/MyAccount'
@@ -24,6 +25,7 @@ function App() {
             <Route path="/withdraw-cash" element={<WithdrawCash />} />
             <Route path="/buy-airtime" element={<BuyAirtime />} />
             <Route path="/lipa-na-mpesa" element={<LipaNaMpesa />} />
+            <Route path="/lookup" element={<NameLookup />} />
             <Route path="/paybill" element={<PayBill />} />
             <Route path="/buy-goods" element={<BuyGoods />} />
             <Route path="/my-account" element={<MyAccount />} />
