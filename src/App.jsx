@@ -11,6 +11,8 @@ import PayBill from './screens/PayBill'
 import BuyGoods from './screens/BuyGoods'
 import MyAccount from './screens/MyAccount'
 import TransactionComplete from './screens/TransactionComplete'
+import MessagesList from './screens/MessagesList'
+import MessageDetail from './screens/MessageDetail'
 import './App.css'
 
 function App() {
@@ -30,6 +32,8 @@ function App() {
             <Route path="/buy-goods" element={<BuyGoods />} />
             <Route path="/my-account" element={<MyAccount />} />
             <Route path="/transaction-complete" element={<TransactionComplete />} />
+            <Route path="/messages" element={<MessagesList />} />
+            <Route path="/message/:id" element={<MessageDetail />} />
           </Routes>
         </div>
       </div>

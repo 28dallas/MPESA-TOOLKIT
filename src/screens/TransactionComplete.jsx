@@ -38,6 +38,16 @@ const TransactionComplete = () => {
     navigate('/mpesa')
   }
 
+  const handleSendMessage = () => {
+    if (transactionData) {
+      const messageData = generateMpesaMessage(transactionData, transactionId)
+      console.log('Manual send - Message data:', messageData)
+      sendToMessagesApp(messageData)
+    } else {
+      console.log('No transaction data available')
+    }
+  }
+
 
 
   const renderTransactionDetails = () => {
@@ -116,6 +126,7 @@ const TransactionComplete = () => {
       </div>
 
       <div className="button-container">
+        <button className="mpesa-button" onClick={handleSendMessage}>Send SMS</button>
         <button className="mpesa-button" onClick={handleOK}>OK</button>
       </div>
     </div>

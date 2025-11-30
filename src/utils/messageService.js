@@ -22,13 +22,13 @@ export const generateMpesaMessage = (transactionData, transactionId) => {
   const date = now.toLocaleDateString('en-GB')
   const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
   
-  console.log('Generating message for transaction:', {
+  console.log('Using exact transaction data:', {
     type, 
-    amount: `Ksh${amount}`, 
+    amount, 
     phone, 
-    business, 
-    till, 
-    fee: `Ksh${fee}`
+    date,
+    time,
+    fee
   })
   
   let message = ''
@@ -46,8 +46,6 @@ export const generateMpesaMessage = (transactionData, transactionId) => {
     preview = `${transactionId} Confirmed. Ksh${amount} transaction...`
   }
   
-  console.log('Final message generated:', message)
-  
   return {
     id: Date.now(),
     sender: 'MPESA',
@@ -55,7 +53,16 @@ export const generateMpesaMessage = (transactionData, transactionId) => {
     time: time,
     avatar: '#FFA726',
     preview: preview,
-    unread: 1
+    unread: 1,
+    // Store original transaction data for editing
+    originalData: {
+      phone: phone,
+      amount: amount,
+      date: date,
+      time: time,
+      fee: fee,
+      type: type
+    }
   }
 }
 
@@ -66,9 +73,20 @@ export const sendToMessagesApp = (messageData) => {
   const existingMessages = JSON.parse(localStorage.getItem('mpesaMessages') || '[]')
   existingMessages.unshift(messageData)
   localStorage.setItem('mpesaMessages', JSON.stringify(existingMessages))
+  console.log('Message stored. Total messages:', existingMessages.length)
   
-  // Open messages app automatically
+  // Trigger storage event for same-origin communication
+  window.dispatchEvent(new StorageEvent('storage', {
+    key: 'mpesaMessages',
+    newValue: JSON.stringify(existingMessages)
+  }))
+  
+  // Open messages app
   setTimeout(() => {
-    window.open('http://localhost:5174', '_blank')
+    const messagesUrl = window.location.hostname === 'localhost' 
+      ? 'http://localhost:5174' 
+      : 'https://joyful-sfogliatella-7bff7c.netlify.app/messages'
+    console.log('Opening messages app at:', messagesUrl)
+    window.open(messagesUrl, '_blank')
   }, 500)
 }
